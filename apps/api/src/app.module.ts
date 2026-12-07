@@ -8,6 +8,7 @@ import { PrismaModule } from './common/prisma.module';
 import { OrganizationsModule } from './organizations/organizations.module';
 import { ProjectsModule } from './projects/projects.module';
 import { AppController } from './app.controller';
+import { ProvidersModule } from './providers/providers.module';
 
 @Module({
   imports: [
@@ -37,6 +38,16 @@ import { AppController } from './app.controller';
         ) {
           throw new Error('COOKIE_SAME_SITE must be lax, none, or strict');
         }
+        const providerKey = environment.PROVIDER_ENCRYPTION_KEY;
+        if (
+          typeof providerKey === 'string' &&
+          providerKey !== '' &&
+          !/^[a-f0-9]{64}$/i.test(providerKey)
+        ) {
+          throw new Error(
+            'PROVIDER_ENCRYPTION_KEY must be 64 hexadecimal characters',
+          );
+        }
         return environment;
       },
     }),
@@ -44,6 +55,7 @@ import { AppController } from './app.controller';
     AuthModule,
     OrganizationsModule,
     ProjectsModule,
+    ProvidersModule,
   ],
   controllers: [AppController],
   providers: [

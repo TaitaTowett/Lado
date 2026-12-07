@@ -29,6 +29,16 @@ deployment** source is set to **GitHub Actions**. The workflow at
 `.github/workflows/deploy-pages.yml` builds and publishes `apps/web/out` on
 pushes to `main`.
 
+## Agent infrastructure API
+
+The static Pages preview does not host the API. Deploy `apps/api` as a
+Node-compatible service with PostgreSQL, run `pnpm db:deploy`, and configure
+`AUTH_JWT_SECRET`, `WEB_ORIGIN`, `DATABASE_URL`, and `PROVIDER_ENCRYPTION_KEY`.
+Generate the encryption key with
+`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`
+and keep it private and unchanged across restarts. See
+[agent-integrations.md](agent-integrations.md) for provider and MCP setup.
+
 ## CI
 
 Pull requests run API unit and integration tests and build both applications.

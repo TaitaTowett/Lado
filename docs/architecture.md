@@ -10,9 +10,18 @@ the authenticated user’s membership and the organization ID from the route.
 Roles are `OWNER`, `ADMIN`, and `MEMBER`; organization and project mutations
 require an owner or admin, while members can read projects.
 
-The GitHub Pages build is a static preview of the web app. The API requires a
-separate Node-compatible service, PostgreSQL, and Redis. Configure
-`WEB_ORIGIN` and `NEXT_PUBLIC_API_URL` for those deployed origins before
-enabling account and project operations.
+The API also exposes scoped, revocable agent bearer tokens and a stateless
+Streamable HTTP MCP endpoint at `/api/v1/mcp`. MCP tools call shared
+Cloudflare Registrar and Pages services. Cloudflare credentials are
+organization-scoped and encrypted at rest using AES-256-GCM;
+`PROVIDER_ENCRYPTION_KEY` must be a private, persistent 32-byte hex key.
+Domain registration checks live availability and price again and requires the
+agent to pass the exact confirmed price; automatic renewal is disabled.
+
+Cloudflare Pages deployments currently target projects already connected to an
+authorized Git repository. The GitHub Pages build remains a static preview.
+The API requires a separately deployed Node-compatible service and PostgreSQL;
+configure `WEB_ORIGIN`, `NEXT_PUBLIC_API_URL`, and `PROVIDER_ENCRYPTION_KEY`
+for those environments. See [agent-integrations.md](agent-integrations.md).
 
 See [deployment.md](deployment.md) for environment and deployment steps.

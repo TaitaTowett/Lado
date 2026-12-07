@@ -19,29 +19,35 @@ enum ProjectStatus {
   ARCHIVED
 }
 
+enum InfrastructureProvider {
+  CLOUDFLARE
+}
+
 model User {
-  id                 String                 @id @default(uuid()) @db.Uuid
-  email              String                 @unique @db.VarChar(320)
-  name               String                 @db.VarChar(120)
-  passwordHash       String                 @db.VarChar(255)
-  createdAt          DateTime               @default(now())
-  updatedAt          DateTime               @updatedAt
-  memberships        OrganizationMembership[]
-  sentInvitations    OrganizationInvitation[] @relation("InvitationSender")
-  createdProjects    Project[]              @relation("ProjectCreator")
+  id              String                   @id @default(uuid()) @db.Uuid
+  email           String                   @unique @db.VarChar(320)
+  name            String                   @db.VarChar(120)
+  passwordHash    String                   @db.VarChar(255)
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  memberships     OrganizationMembership[]
+  sentInvitations OrganizationInvitation[] @relation("InvitationSender")
+  createdProjects Project[]                @relation("ProjectCreator")
+  agentTokens     AgentToken[]
 
   @@index([createdAt])
 }
 
 model Organization {
-  id          String                   @id @default(uuid()) @db.Uuid
-  name        String                   @db.VarChar(120)
-  slug        String                   @unique @db.VarChar(80)
-  createdAt   DateTime                 @default(now())
-  updatedAt   DateTime                 @updatedAt
-  memberships OrganizationMembership[]
-  invitations OrganizationInvitation[]
-  projects    Project[]
+  id                  String                   @id @default(uuid()) @db.Uuid
+  name                String                   @db.VarChar(120)
+  slug                String                   @unique @db.VarChar(80)
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+  memberships         OrganizationMembership[]
+  invitations         OrganizationInvitation[]
+  projects            Project[]
+  providerConnections ProviderConnection[]
 }
 
 model OrganizationMembership {
@@ -90,4 +96,35 @@ model Project {
   @@unique([organizationId, slug])
   @@index([organizationId, status])
   @@index([createdById])
+}
+
+model AgentToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  name       String    @db.VarChar(80)
+  secretHash String    @unique @db.VarChar(64)
+  scopes     String[]  @default([])
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime?
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ProviderConnection {
+  id                String                 @id @default(uuid()) @db.Uuid
+  organizationId    String                 @db.Uuid
+  provider          InfrastructureProvider
+  accountId         String                 @db.VarChar(32)
+  encryptedToken    String
+  encryptionIv      String                 @db.VarChar(32)
+  encryptionAuthTag String                 @db.VarChar(32)
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  organization      Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, provider])
+  @@index([organizationId])
 }

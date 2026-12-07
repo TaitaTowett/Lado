@@ -2,12 +2,18 @@
 
 The domain and hosting infrastructure layer for AI-built applications.
 
-This repository currently implements **Phase 1: Foundation**: a Next.js
-frontend, NestJS API, PostgreSQL/Prisma tenant model, authentication,
-organizations, roles, project CRUD, Docker development services, API docs,
-and CI checks. GitHub Pages publishes a static preview only; account and
-project operations require a separately hosted API. Domain registration,
-hosting, deployments, MCP, and billing are not implemented yet.
+The repository now includes the first **agent infrastructure slice** alongside
+the Next.js frontend and NestJS API: scoped/revocable agent tokens, a remote MCP
+endpoint, encrypted per-organization Cloudflare credentials, live Registrar
+search/check/registration tools, and Cloudflare Pages project/deployment tools.
+Domain registration rechecks the current price and requires explicit approval;
+auto-renew is disabled. Pages deployments target existing projects connected
+to an authorized Git repository.
+
+GitHub Pages still publishes a static preview only. The API, PostgreSQL, and
+provider integrations require a separately hosted API. Lado is not yet a
+multi-provider control plane and does not yet provision arbitrary application
+builds, databases, or hosting from scratch.
 
 ## Requirements
 
@@ -41,4 +47,5 @@ pnpm --filter @lado/web build
 
 See [docs/deployment.md](docs/deployment.md),
 [docs/architecture.md](docs/architecture.md), and
-[docs/security.md](docs/security.md).
+[docs/security.md](docs/security.md), and
+[docs/agent-integrations.md](docs/agent-integrations.md).

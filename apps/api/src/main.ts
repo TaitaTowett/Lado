@@ -25,9 +25,15 @@ async function bootstrap() {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Lado API')
-    .setDescription('Phase 1 identity, organization, and project APIs')
+    .setDescription(
+      'Identity, organization, agent access, and infrastructure provider APIs',
+    )
     .setVersion('1.0')
     .addCookieAuth('lado_access')
+    .addBearerAuth(
+      { type: 'http', scheme: 'bearer', bearerFormat: 'Lado agent token' },
+      'agentToken',
+    )
     .build();
   SwaggerModule.setup(
     'docs',

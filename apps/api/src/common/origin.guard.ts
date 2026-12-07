@@ -14,7 +14,10 @@ export class OriginGuard implements CanActivate {
   constructor(private readonly config: ConfigService) {}
 
   canActivate(context: ExecutionContext): boolean {
-    const request = context.switchToHttp().getRequest<Request>();
+    const request = context
+      .switchToHttp()
+      .getRequest<Request & { user?: { authMethod?: string } }>();
+    if (request.user?.authMethod === 'agent-token') return true;
     const origin = request.get('origin');
     if (SAFE_METHODS.has(request.method) || !origin) return true;
 
