@@ -1,0 +1,54 @@
+import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { AuthGuard } from './common/auth.guard';
+import { OriginGuard } from './common/origin.guard';
+import { PrismaModule } from './common/prisma.module';
+import { OrganizationsModule } from './organizations/organizations.module';
+import { ProjectsModule } from './projects/projects.module';
+import { AppController } from './app.controller';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: ['../../.env', '.env'],
+      validate: (environment: Record<string, unknown>) => {
+        const secret = environment.AUTH_JWT_SECRET;
+        if (typeof secret !== 'string' || secret.length < 32) {
+          throw new Error(
+            'AUTH_JWT_SECRET must contain at least 32 characters',
+          );
+        }
+        const webOrigin = environment.WEB_ORIGIN;
+        if (
+          typeof webOrigin !== 'string' ||
+          new URL(webOrigin).origin !== webOrigin
+        ) {
+          throw new Error('WEB_ORIGIN must be a valid origin without a path');
+        }
+        const sameSite = environment.COOKIE_SAME_SITE;
+        if (
+          sameSite !== undefined &&
+          sameSite !== 'lax' &&
+          sameSite !== 'none' &&
+          sameSite !== 'strict'
+        ) {
+          throw new Error('COOKIE_SAME_SITE must be lax, none, or strict');
+        }
+        return environment;
+      },
+    }),
+    PrismaModule,
+    AuthModule,
+    OrganizationsModule,
+    ProjectsModule,
+  ],
+  controllers: [AppController],
+  providers: [
+    { provide: APP_GUARD, useExisting: AuthGuard },
+    { provide: APP_GUARD, useClass: OriginGuard },
+  ],
+})
+export class AppModule {}

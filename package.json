@@ -1,0 +1,20 @@
+{
+  "name": "lado",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "pnpm --filter @lado/api build && pnpm --filter @lado/web build",
+    "dev": "pnpm --parallel --filter @lado/api --filter @lado/web dev",
+    "test": "pnpm --filter @lado/api test",
+    "test:e2e": "pnpm --filter @lado/api test:e2e",
+    "lint": "pnpm --filter @lado/api lint && pnpm --filter @lado/web lint",
+    "db:generate": "pnpm --filter @lado/database generate",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @lado/database migrate:dev",
+    "db:deploy": "pnpm --filter @lado/database migrate:deploy"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^8.0.0",
+    "prettier": "^3.5.3"
+  }
+}
