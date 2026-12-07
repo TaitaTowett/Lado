@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
+const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
+const basePath =
+  process.env.GITHUB_PAGES === "true" && repositoryName
+    ? `/${repositoryName}`
+    : "";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath,
+  images: { unoptimized: true },
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {

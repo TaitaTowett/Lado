@@ -139,3 +139,83 @@ button, select { cursor: pointer; }
   .org-form .button { min-height: 42px; }
   .auth-card { padding: 28px 22px; }
 }
+
+.static-site { overflow: hidden; background: #f7f9f7; }
+.static-header { position: absolute; z-index: 3; top: 0; left: 50%; display: flex; width: min(100% - 64px, 1180px); height: 82px; align-items: center; justify-content: space-between; transform: translateX(-50%); }
+.static-header nav { display: flex; align-items: center; gap: 34px; }
+.static-header nav a, .static-footer a:not(.brand-lockup) { color: #647169; text-decoration: none; font-size: 11px; font-weight: 600; }
+.static-header nav a:hover, .static-footer a:hover { color: var(--green); }
+.static-header nav .static-github { color: var(--green-dark); }
+.static-hero { position: relative; display: flex; min-height: 720px; align-items: center; padding: 116px max(calc((100vw - 1180px) / 2), 32px) 96px; background: radial-gradient(ellipse at 75% 48%, #e8f4ec 0, #f3f8f4 26%, transparent 52%), #f7f9f7; }
+.static-hero h1 { z-index: 1; margin: 22px 0 17px; color: #1b2821; font-size: clamp(52px, 6.2vw, 82px); font-weight: 650; letter-spacing: -5px; line-height: 1.02; }
+.static-hero h1 span { color: var(--green); }
+.static-lede { z-index: 1; max-width: 450px; margin: 0; color: #738078; font-size: 15px; line-height: 1.8; }
+.static-cta { z-index: 1; display: inline-flex; align-items: center; gap: 22px; margin-top: 27px; padding: 0 18px; text-decoration: none; font-size: 11px; }
+.static-orbit { position: absolute; top: 50%; left: 73%; border: 1px solid #d6e7dc; border-radius: 50%; transform: translate(-50%, -50%); }
+.orbit-one { width: 440px; height: 440px; }
+.orbit-two { width: 570px; height: 570px; border-color: #e2eee6; }
+.static-glow { position: absolute; top: 48%; left: 73%; width: 310px; height: 310px; border-radius: 50%; background: #cfe7d7; filter: blur(80px); opacity: .46; transform: translate(-50%, -50%); }
+.static-terminal { position: absolute; z-index: 1; top: 49%; left: 73%; width: 330px; overflow: hidden; border: 1px solid #dfe8e2; border-radius: 13px; background: #fff; box-shadow: 0 30px 90px #23453018; transform: translate(-50%, -50%) rotate(-3deg); }
+.terminal-top { display: flex; height: 39px; align-items: center; gap: 5px; padding: 0 13px; background: #fbfcfb; border-bottom: 1px solid #edf1ee; }
+.terminal-top i { width: 7px; height: 7px; border-radius: 50%; background: #e3e9e4; }
+.terminal-top span { margin-left: 9px; color: #a0aaa3; font-size: 9px; }
+.terminal-content { display: grid; gap: 10px; padding: 23px; }
+.terminal-muted { color: #99a59d; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.terminal-content strong { color: #26372d; font-size: 16px; }
+.terminal-line { color: #607068; font-size: 10px; }
+.terminal-line b { margin-right: 5px; color: #38a06b; font-size: 8px; }
+.terminal-domain { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 11px; border: 1px solid #e8eee9; border-radius: 7px; color: #344b3b; font-size: 10px; }
+.terminal-domain span { color: var(--green); }
+.static-scroll-note { position: absolute; right: max(calc((100vw - 1180px) / 2), 32px); bottom: 36px; display: flex; gap: 13px; align-items: center; color: #98a39b; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.static-scroll-note span { color: var(--green); font-size: 13px; }
+.static-platform { display: grid; grid-template-columns: .75fr 1.25fr; gap: 90px; padding: 120px max(calc((100vw - 1180px) / 2), 32px); background: #fff; }
+.static-section-heading h2, .static-roadmap h2 { margin: 13px 0 12px; color: #202b25; font-size: 38px; font-weight: 620; letter-spacing: -1.7px; line-height: 1.13; }
+.static-section-heading > .muted, .roadmap-details > .muted { max-width: 330px; margin: 0; font-size: 12px; line-height: 1.8; }
+.static-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.static-feature { min-height: 245px; padding: 19px 16px; border: 1px solid #e8ede9; border-radius: 10px; background: #fff; }
+.feature-mark { display: grid; width: 31px; height: 31px; place-items: center; margin-bottom: 20px; border-radius: 9px; color: var(--green); background: var(--soft-green); font-size: 16px; }
+.violet-mark { color: #7662b2; background: #f0edfa; }
+.amber-mark { color: #bd8644; background: #faf2e7; }
+.static-feature .eyebrow { font-size: 8px; letter-spacing: 1px; }
+.static-feature h3 { margin: 9px 0 7px; color: #27332c; font-size: 13px; line-height: 1.4; }
+.static-feature .muted { min-height: 53px; margin: 0; font-size: 9px; line-height: 1.7; }
+.feature-status { display: inline-block; margin-top: 15px; color: #9a8b69; font-size: 7px; font-weight: 750; letter-spacing: .8px; }
+.available-status { color: var(--green); }
+.static-roadmap { display: flex; align-items: center; justify-content: space-between; gap: 50px; padding: 90px max(calc((100vw - 1180px) / 2), 32px); background: #f3f7f4; }
+.static-roadmap h2 { margin-bottom: 0; }
+.roadmap-details { max-width: 470px; }
+.roadmap-details .text-button { display: inline-block; margin-top: 17px; text-decoration: none; }
+.static-footer { display: flex; min-height: 86px; align-items: center; justify-content: space-between; padding: 16px max(calc((100vw - 1180px) / 2), 32px); background: #fff; border-top: 1px solid var(--line); }
+.static-footer .brand-lockup { font-size: 15px; }
+.static-footer .brand-mark { width: 26px; height: 26px; font-size: 14px; }
+.static-footer > span { color: #929b95; font-size: 10px; }
+
+@media (max-width: 850px) {
+  .static-hero { min-height: 790px; align-items: flex-start; padding-top: 170px; }
+  .static-terminal { top: 70%; left: 55%; width: min(330px, 77vw); }
+  .orbit-one { top: 70%; left: 55%; width: 370px; height: 370px; }
+  .orbit-two { top: 70%; left: 55%; width: 480px; height: 480px; }
+  .static-glow { top: 70%; left: 55%; }
+  .static-platform { grid-template-columns: 1fr; gap: 35px; padding-top: 80px; padding-bottom: 80px; }
+}
+@media (max-width: 600px) {
+  .static-header { width: calc(100% - 36px); height: 66px; }
+  .static-header nav { gap: 14px; }
+  .static-header nav a { font-size: 9px; }
+  .static-header .brand-lockup { font-size: 17px; }
+  .static-hero { min-height: 750px; padding: 150px 21px 70px; }
+  .static-hero h1 { font-size: 57px; letter-spacing: -3.4px; }
+  .static-lede { max-width: 360px; font-size: 12px; }
+  .static-terminal { top: 69%; left: 53%; }
+  .orbit-one { top: 69%; left: 53%; width: 310px; height: 310px; }
+  .orbit-two { top: 69%; left: 53%; width: 405px; height: 405px; }
+  .static-glow { top: 69%; left: 53%; width: 250px; height: 250px; }
+  .static-scroll-note { right: 20px; bottom: 20px; font-size: 7px; }
+  .static-platform { gap: 28px; padding: 73px 20px; }
+  .static-section-heading h2, .static-roadmap h2 { font-size: 32px; }
+  .static-feature-grid { grid-template-columns: 1fr; }
+  .static-feature { min-height: 205px; }
+  .static-feature .muted { min-height: 0; }
+  .static-roadmap { align-items: flex-start; flex-direction: column; gap: 22px; padding: 72px 20px; }
+  .static-footer { align-items: flex-start; flex-direction: column; gap: 13px; padding: 24px 20px; }
+}

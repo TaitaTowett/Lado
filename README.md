@@ -5,8 +5,9 @@ The domain and hosting infrastructure layer for AI-built applications.
 This repository currently implements **Phase 1: Foundation**: a Next.js
 frontend, NestJS API, PostgreSQL/Prisma tenant model, authentication,
 organizations, roles, project CRUD, Docker development services, API docs,
-and CI checks. Domain registration, hosting, deployments, MCP, and billing are
-not implemented yet.
+and CI checks. GitHub Pages publishes a static preview only; account and
+project operations require a separately hosted API. Domain registration,
+hosting, deployments, MCP, and billing are not implemented yet.
 
 ## Requirements
 

@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 const API_URL = `${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "")}/api/v1`;
+const STATIC_ONLY = process.env.NEXT_PUBLIC_STATIC_ONLY === "true";
 
 type User = { id: string; email: string; name: string };
 type Organization = {
@@ -45,7 +46,7 @@ export default function Home() {
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [organizationId, setOrganizationId] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);
-  const [busy, setBusy] = useState(true);
+  const [busy, setBusy] = useState(!STATIC_ONLY);
   const [error, setError] = useState("");
   const [authMode, setAuthMode] = useState<"login" | "register">("register");
   const [inviteToken, setInviteToken] = useState("");
@@ -67,6 +68,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (STATIC_ONLY) return;
     let active = true;
     const invitationToken = new URLSearchParams(window.location.hash.slice(1)).get("invite");
     api<User>("/auth/me")
@@ -105,6 +107,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (STATIC_ONLY) return;
     if (!user || !organizationId) return;
     let active = true;
     api<Project[]>(`/organizations/${organizationId}/projects`)
@@ -236,6 +239,8 @@ export default function Home() {
     }
   }
 
+  if (STATIC_ONLY) return <StaticPreview />;
+
   if (busy) {
     return <main className="page-shell"><p className="muted">Loading your workspace…</p></main>;
   }
@@ -259,6 +264,111 @@ export default function Home() {
             {authMode === "register" ? "Already have an account? Sign in" : "New to Lado? Create an account"}
           </button>
         </section>
+      </main>
+    );
+  }
+
+  function StaticPreview() {
+    return (
+      <main className="static-site" id="top">
+        <header className="static-header">
+          <a className="brand-lockup" href="#top">
+            <span className="brand-mark">L</span>
+            <span>Lado</span>
+          </a>
+          <nav aria-label="Main navigation">
+            <a href="#platform">Platform</a>
+            <a href="#roadmap">Roadmap</a>
+            <a className="static-github" href="https://github.com/TaitaTowett/Lado">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </header>
+
+        <section className="static-hero">
+          <p className="eyebrow">INFRASTRUCTURE FOR WHAT YOU BUILD</p>
+          <h1>Build it.<br /><span>Own it. Launch it.</span></h1>
+          <p className="static-lede">
+            Domains, hosting, and deployment tools for applications built your way.
+            One place to take your next idea from code to the open web.
+          </p>
+          <a className="button primary static-cta" href="#platform">
+            Explore the platform <span aria-hidden="true">↓</span>
+          </a>
+          <div className="static-orbit orbit-one" />
+          <div className="static-orbit orbit-two" />
+          <div className="static-glow" />
+          <div className="static-terminal" aria-label="A preview of a Lado project">
+            <div className="terminal-top"><i /><i /><i /><span>lado / project</span></div>
+            <div className="terminal-content">
+              <span className="terminal-muted">PROJECT</span>
+              <strong>your-next-idea</strong>
+              <span className="terminal-line"><b>●</b> Ready to launch</span>
+              <div className="terminal-domain"><span>↗</span> yourdomain.com</div>
+            </div>
+          </div>
+          <div className="static-scroll-note">DESIGNED FOR BUILDERS <span>↓</span></div>
+        </section>
+
+        <section className="static-platform" id="platform">
+          <div className="static-section-heading">
+            <p className="eyebrow">ONE PLATFORM. YOUR RULES.</p>
+            <h2>From first commit<br />to your own domain.</h2>
+            <p className="muted">
+              Lado is being built as an open infrastructure layer—not another
+              platform that locks your work away.
+            </p>
+          </div>
+          <div className="static-feature-grid">
+            <article className="static-feature">
+              <span className="feature-mark">◇</span>
+              <p className="eyebrow">DOMAINS</p>
+              <h3>Own your place on the web.</h3>
+              <p className="muted">Find, register, and connect domains with clear ownership and control.</p>
+              <span className="feature-status">IN DEVELOPMENT</span>
+            </article>
+            <article className="static-feature">
+              <span className="feature-mark violet-mark">▦</span>
+              <p className="eyebrow">PROJECTS</p>
+              <h3>Keep every build organized.</h3>
+              <p className="muted">Bring teams and applications together in one workspace.</p>
+              <span className="feature-status available-status">API FOUNDATION IMPLEMENTED</span>
+            </article>
+            <article className="static-feature">
+              <span className="feature-mark amber-mark">↗</span>
+              <p className="eyebrow">DEPLOYMENTS</p>
+              <h3>Ship without the lock-in.</h3>
+              <p className="muted">Deploy from the tools and providers you already trust.</p>
+              <span className="feature-status">IN DEVELOPMENT</span>
+            </article>
+          </div>
+        </section>
+
+        <section className="static-roadmap" id="roadmap">
+          <div>
+            <p className="eyebrow">BUILT IN THE OPEN</p>
+            <h2>The foundation<br />comes first.</h2>
+          </div>
+          <div className="roadmap-details">
+            <p className="muted">
+              Lado’s account and project APIs are implemented, but this GitHub
+              Pages edition is a static preview. Sign-in, invitations, and project
+              management are unavailable here until a backend is deployed.
+            </p>
+            <a href="https://github.com/TaitaTowett/Lado" className="text-button">
+              Follow development on GitHub <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <footer className="static-footer">
+          <a className="brand-lockup" href="#top">
+            <span className="brand-mark">L</span>
+            <span>Lado</span>
+          </a>
+          <span>Build. Own. Launch.</span>
+          <a href="https://github.com/TaitaTowett/Lado">Open source on GitHub ↗</a>
+        </footer>
       </main>
     );
   }

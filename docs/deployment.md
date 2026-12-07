@@ -11,21 +11,24 @@
 
 The API listens on port 4000 and the web app on port 3000.
 
-## Vercel (web)
+## GitHub Pages
 
-Import `TaitaTowett/Lado` into Vercel and set the project Root Directory to
-`apps/web`. Configure `NEXT_PUBLIC_API_URL` with the public API origin. The
-API must allow the generated Vercel URL in `WEB_ORIGIN`.
+The GitHub Pages deployment publishes a static frontend from the `main` branch.
+It uses the repository name as Next.js `basePath`, so the site URL is
+`https://taitatowett.github.io/Lado/`.
 
-The database, Redis, and NestJS API are not deployed by Vercel’s web project.
-Deploy them to a Node-compatible host and managed PostgreSQL/Redis providers,
-then set `DATABASE_URL`, `REDIS_URL`, `AUTH_JWT_SECRET`, `WEB_ORIGIN`, and
-`COOKIE_SAME_SITE=none` on the API. Run `pnpm db:deploy` as a release step.
-Use HTTPS for both origins.
+The static build clearly identifies itself as a preview and does not present
+working sign-in or project-management controls. GitHub Pages cannot run the
+NestJS API, PostgreSQL, or Redis. To enable those features later, deploy the API
+and data services separately, set `NEXT_PUBLIC_API_URL` to its HTTPS origin,
+and set `WEB_ORIGIN` and `COOKIE_SAME_SITE=none` on the API. Run `pnpm db:deploy`
+as a release step.
 
-GitHub Pages is not suitable for this app because it requires server-side
-rendering and an API.
+To enable deployment, confirm the repository’s **Settings → Pages → Build and
+deployment** source is set to **GitHub Actions**. The workflow at
+`.github/workflows/deploy-pages.yml` builds and publishes `apps/web/out` on
+pushes to `main`.
 
-## GitHub Actions
+## CI
 
-Pull requests run the API test suite and build the API and web applications.
+Pull requests run API unit and integration tests and build both applications.
