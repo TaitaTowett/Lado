@@ -10,10 +10,11 @@ Domain registration rechecks the current price and requires explicit approval;
 auto-renew is disabled. Pages deployments target existing projects connected
 to an authorized Git repository.
 
-GitHub Pages still publishes a static preview only. The API, PostgreSQL, and
-provider integrations require a separately hosted API. Lado is not yet a
-multi-provider control plane and does not yet provision arbitrary application
-builds, databases, or hosting from scratch.
+GitHub Pages serves the frontend bundle; its dashboard becomes interactive when
+connected to the separately hosted API. The API, PostgreSQL, and provider
+integrations are not hosted by GitHub Pages. Lado is not yet a multi-provider
+control plane and does not yet provision arbitrary application builds,
+databases, or hosting from scratch.
 
 ## Requirements
 

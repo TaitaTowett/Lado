@@ -19,9 +19,10 @@ Domain registration checks live availability and price again and requires the
 agent to pass the exact confirmed price; automatic renewal is disabled.
 
 Cloudflare Pages deployments currently target projects already connected to an
-authorized Git repository. The GitHub Pages build remains a static preview.
-The API requires a separately deployed Node-compatible service and PostgreSQL;
-configure `WEB_ORIGIN`, `NEXT_PUBLIC_API_URL`, and `PROVIDER_ENCRYPTION_KEY`
-for those environments. See [agent-integrations.md](agent-integrations.md).
+authorized Git repository. GitHub Pages exports the frontend as static assets;
+the dashboard is client-interactive when `NEXT_PUBLIC_API_URL` points to the
+separately deployed API. Configure `WEB_ORIGIN`, `NEXT_PUBLIC_API_URL`, and
+`PROVIDER_ENCRYPTION_KEY` for those environments. See
+[agent-integrations.md](agent-integrations.md).
 
 See [deployment.md](deployment.md) for environment and deployment steps.

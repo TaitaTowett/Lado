@@ -7,7 +7,8 @@ MCP endpoint:
 https://<your-api-host>/api/v1/mcp
 ```
 
-The API must be deployed separately from the GitHub Pages static preview.
+The API must be deployed separately from the GitHub Pages frontend; see
+[deployment.md](deployment.md) for Railway setup.
 Create an agent token from an authenticated browser session with
 `POST /api/v1/auth/agent-tokens`. The plaintext token is returned once. Send it
 to MCP clients as `Authorization: Bearer <token>` and store it in the client’s
