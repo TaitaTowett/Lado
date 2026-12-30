@@ -6,6 +6,7 @@ export const AGENT_TOKEN_SCOPES = [
   'domains:purchase',
   'hosting:read',
   'hosting:deploy',
+  'hosting:purchase',
 ] as const;
 
 export type AgentTokenScope = (typeof AGENT_TOKEN_SCOPES)[number];

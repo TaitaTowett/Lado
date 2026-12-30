@@ -48,6 +48,26 @@ import { ProvidersModule } from './providers/providers.module';
             'PROVIDER_ENCRYPTION_KEY must be 64 hexadecimal characters',
           );
         }
+        const commerceKey = environment.COMMERCE_ENCRYPTION_KEY;
+        if (
+          typeof commerceKey === 'string' &&
+          commerceKey !== '' &&
+          !/^[a-f0-9]{64}$/i.test(commerceKey)
+        ) {
+          throw new Error(
+            'COMMERCE_ENCRYPTION_KEY must be 64 hexadecimal characters',
+          );
+        }
+        const fxAdminKey = environment.FX_ADMIN_API_KEY;
+        if (
+          typeof fxAdminKey === 'string' &&
+          fxAdminKey !== '' &&
+          fxAdminKey.length < 32
+        ) {
+          throw new Error(
+            'FX_ADMIN_API_KEY must contain at least 32 characters',
+          );
+        }
         return environment;
       },
     }),

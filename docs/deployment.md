@@ -52,6 +52,35 @@ the API must allow the exact GitHub Pages origin and use
 `COOKIE_SAME_SITE=none`. See [agent-integrations.md](agent-integrations.md) for
 provider and MCP setup.
 
+## Domain commerce prerequisites
+
+The API can run without reseller or payment credentials, but domain quotes and
+orders require the following production configuration:
+
+1. Apply Prisma migrations during deployment (`pnpm db:deploy` with
+   `DATABASE_URL` available).
+2. Set `COMMERCE_ENCRYPTION_KEY` to a persistent random 32-byte hex secret.
+   Rotating it without re-encrypting pending order data makes those orders
+   impossible to fulfill.
+3. Configure `OPENSRS_RESELLER_USERNAME`, `OPENSRS_API_KEY`,
+   `OPENSRS_CURRENCY=USD`, and the approved `OPENSRS_API_URL`. The example
+   value in `.env.example` is the OpenSRS sandbox. Live requests require an
+   authorized reseller account and server IP allowlisting.
+4. Configure the Safaricom Daraja credentials (`MPESA_ENV`,
+   `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`, `MPESA_SHORTCODE`,
+   `MPESA_PASSKEY`) and `MPESA_CALLBACK_URL`. The callback must be reachable
+   from the provider; require HTTPS in production.
+5. Set a separate, strong `FX_ADMIN_API_KEY`. Each day an operator enters the
+   CBK published USD selling rate at
+   `POST /api/v1/admin/fx-rates/usd-kes`. Quotes fail closed when no rate exists
+   for the current `Africa/Nairobi` date.
+
+Store all values in the deployment platform's secret manager, never in the
+repository or frontend build variables. Use sandbox credentials and test
+callbacks before requesting production approval. Configure alerting and an
+operator process for orders in `PAYMENT_REVIEW` or `FULFILLMENT_FAILED`;
+uncertain provider requests are not retried automatically.
+
 ## CI
 
 Pull requests run API unit and integration tests and build both applications.

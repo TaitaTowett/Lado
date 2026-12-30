@@ -6,6 +6,7 @@ import {
   type AgentToken,
   type ProviderConnection,
 } from "./infrastructure-panel";
+import { DomainsPanel } from "./domains-panel";
 
 const API_URL = `${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "")}/api/v1`;
 const STATIC_ONLY =
@@ -59,7 +60,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [authMode, setAuthMode] = useState<"login" | "register">("register");
   const [inviteToken, setInviteToken] = useState("");
-  const [activeView, setActiveView] = useState<"projects" | "infrastructure">(
+  const [activeView, setActiveView] = useState<"projects" | "infrastructure" | "domains">(
     "projects",
   );
   const [provider, setProvider] = useState<ProviderConnection | null>(null);
@@ -619,7 +620,7 @@ export default function Home() {
                 control.
               </p>
               <span className="feature-status available-status">
-                CLOUDFLARE REGISTRAR MCP
+                OPEN SRS + M-PESA MCP
               </span>
             </article>
             <article className="static-feature">
@@ -641,7 +642,7 @@ export default function Home() {
                 Deploy from the tools and providers you already trust.
               </p>
               <span className="feature-status available-status">
-                CLOUDFLARE PAGES MCP
+                PAGES CHECKOUT + DEPLOYMENT MCP
               </span>
             </article>
           </div>
@@ -709,6 +710,13 @@ export default function Home() {
             <span>▦</span> Projects
           </a>
           <a
+            className={`nav-item ${activeView === "domains" ? "active" : ""}`}
+            href="#domains"
+            onClick={() => setActiveView("domains")}
+          >
+            <span>↗</span> Domains
+          </a>
+          <a
             className={`nav-item ${activeView === "infrastructure" ? "active" : ""}`}
             href="#infrastructure"
             onClick={() => setActiveView("infrastructure")}
@@ -755,12 +763,12 @@ export default function Home() {
               <h1>
                 {activeView === "projects"
                   ? "Projects"
-                  : "Agent infrastructure"}
+                  : activeView === "domains" ? "Domains" : "Agent infrastructure"}
               </h1>
               <p className="muted">
                 {activeView === "projects"
                   ? "A clear view of everything you’re building."
-                  : "Connect providers and manage the tools your coding assistants can use."}
+                  : activeView === "domains" ? "Find, register, and manage your domains inside your workspace." : "Connect providers and manage the tools your coding assistants can use."}
               </p>
             </div>
             {organizations.length > 0 && (
@@ -815,7 +823,9 @@ export default function Home() {
             </section>
           ) : (
             <>
-              {activeView === "projects" ? (
+              {activeView === "domains" ? (
+                <DomainsPanel organizationId={organizationId} />
+              ) : activeView === "projects" ? (
                 <>
                   <div className="stats-grid">
                     <article className="stat-card">

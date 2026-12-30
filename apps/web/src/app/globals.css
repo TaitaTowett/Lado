@@ -558,6 +558,92 @@ select {
   margin-top: 5px;
   word-break: break-all;
 }
+
+.domain-workspace {
+  display: grid;
+  gap: 20px;
+}
+.domain-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.domain-search input {
+  flex: 1;
+  min-width: 0;
+}
+.domain-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.domain-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.domain-option > div {
+  display: grid;
+  gap: 5px;
+}
+.domain-option > div span,
+.domain-hint,
+.domain-capability-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.domain-checkout {
+  max-width: 760px;
+}
+.quote-lines {
+  display: grid;
+  gap: 0;
+  margin: 8px 0 24px;
+}
+.quote-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.quote-lines .quote-total {
+  padding-top: 17px;
+  border: 0;
+  font-size: 17px;
+}
+.domain-purchase-form h3,
+.domain-purchase-form p {
+  margin: 0;
+}
+.purchase-confirm {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+}
+.purchase-confirm input {
+  width: 16px;
+  height: 16px;
+}
+.domain-capability-note {
+  margin: 18px 0 0;
+  line-height: 1.6;
+}
+@media (max-width: 620px) {
+  .domain-search,
+  .domain-option {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .domain-search .button,
+  .domain-option .button {
+    width: 100%;
+  }
+}
 .empty-card {
   padding: 38px 20px;
   text-align: center;

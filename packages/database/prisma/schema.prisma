@@ -23,6 +23,21 @@ enum InfrastructureProvider {
   CLOUDFLARE
 }
 
+enum CommerceOrderStatus {
+  PAYMENT_PENDING
+  PAYMENT_REVIEW
+  PAID
+  FULFILLING
+  COMPLETED
+  PAYMENT_FAILED
+  FULFILLMENT_FAILED
+}
+
+enum CommerceProductType {
+  DOMAIN
+  HOSTING
+}
+
 model User {
   id              String                   @id @default(uuid()) @db.Uuid
   email           String                   @unique @db.VarChar(320)
@@ -34,6 +49,8 @@ model User {
   sentInvitations OrganizationInvitation[] @relation("InvitationSender")
   createdProjects Project[]                @relation("ProjectCreator")
   agentTokens     AgentToken[]
+  commerceQuotes  CommerceQuote[]
+  commerceOrders  CommerceOrder[]
 
   @@index([createdAt])
 }
@@ -48,6 +65,8 @@ model Organization {
   invitations         OrganizationInvitation[]
   projects            Project[]
   providerConnections ProviderConnection[]
+  commerceQuotes      CommerceQuote[]
+  commerceOrders      CommerceOrder[]
 }
 
 model OrganizationMembership {
@@ -127,4 +146,69 @@ model ProviderConnection {
 
   @@unique([organizationId, provider])
   @@index([organizationId])
+}
+
+model DailyFxRate {
+  id            String   @id @default(uuid()) @db.Uuid
+  baseCurrency  String   @db.Char(3)
+  quoteCurrency String   @db.Char(3)
+  rate          Decimal  @db.Decimal(14, 6)
+  source        String   @db.VarChar(120)
+  rateDate      DateTime @db.Date
+  createdAt     DateTime @default(now())
+
+  @@unique([baseCurrency, quoteCurrency, rateDate])
+  @@index([rateDate])
+}
+
+model CommerceQuote {
+  id              String              @id @default(uuid()) @db.Uuid
+  userId          String              @db.Uuid
+  organizationId  String              @db.Uuid
+  productType     CommerceProductType
+  productName     String              @db.VarChar(253)
+  domainName      String?             @db.VarChar(253)
+  productData     Json?
+  providerCostUsd Decimal             @db.Decimal(12, 4)
+  ladoFeeUsd      Decimal             @db.Decimal(12, 4)
+  fxRate          Decimal             @db.Decimal(14, 6)
+  fxRateDate      DateTime            @db.Date
+  fxRateSource    String              @db.VarChar(120)
+  amountKes       Int
+  expiresAt       DateTime
+  createdAt       DateTime            @default(now())
+  user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization    Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  order           CommerceOrder?
+
+  @@index([userId, createdAt])
+  @@index([organizationId, createdAt])
+  @@index([expiresAt])
+}
+
+model CommerceOrder {
+  id                      String              @id @default(uuid()) @db.Uuid
+  quoteId                 String              @unique @db.Uuid
+  userId                  String              @db.Uuid
+  organizationId          String              @db.Uuid
+  status                  CommerceOrderStatus @default(PAYMENT_PENDING)
+  phoneNumber             String              @db.VarChar(16)
+  encryptedRegistrantData String?
+  amountKes               Int
+  mpesaCheckoutRequestId  String?             @unique @db.VarChar(80)
+  mpesaMerchantRequestId  String?             @db.VarChar(80)
+  mpesaReceipt            String?             @db.VarChar(32)
+  providerOrderId         String?             @db.VarChar(80)
+  failureReason           String?             @db.VarChar(500)
+  createdAt               DateTime            @default(now())
+  updatedAt               DateTime            @updatedAt
+  paidAt                  DateTime?
+  completedAt             DateTime?
+  quote                   CommerceQuote       @relation(fields: [quoteId], references: [id], onDelete: Restrict)
+  user                    User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization            Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([organizationId, createdAt])
+  @@index([status, createdAt])
 }

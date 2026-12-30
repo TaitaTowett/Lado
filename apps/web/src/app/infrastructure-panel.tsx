@@ -95,15 +95,16 @@ export function InfrastructurePanel({
                   name="apiToken"
                   type="password"
                   autoComplete="new-password"
-                  placeholder="Token with Registrar and Pages permissions"
+                  placeholder="Token with Cloudflare Pages permissions"
                   minLength={20}
                   maxLength={512}
                   required
                 />
               </label>
               <p className="muted provider-help">
-                Use a restricted token. Lado never returns the saved token.
-                Registration is non-refundable; automatic renewal is off.
+                Use a restricted Pages token. Lado never returns the saved
+                token. Domain registration uses Lado's separate registrar
+                account.
               </p>
               <div className="button-row">
                 <button
@@ -153,9 +154,10 @@ export function InfrastructurePanel({
           </label>
           <p className="muted">
             Use an agent token as the HTTP bearer token. Enabled tools depend on
-            the token scopes. Domain purchases require explicit user approval
-            and an exact live-price match; Pages projects must already be
-            connected to an authorized Git repository.
+            the token scopes. Domain and Pages purchases require explicit user
+            approval of the exact KES quote. Domain registration uses Lado's
+            OpenSRS account; Pages projects use this organization's connected
+            Cloudflare account and its authorized GitHub integration.
           </p>
         </div>
       </section>
@@ -163,10 +165,10 @@ export function InfrastructurePanel({
       <section className="panel">
         <div className="panel-heading">
           <div>
-            <h2>Agent tokens</h2>
+            <h2>Agent access keys</h2>
             <p className="muted">
-              Create revocable credentials with only the infrastructure scopes
-              your agent needs.
+              Create a revocable MCP bearer key for Claude, Copilot, or another
+              compatible coding agent. Choose the tools it can access below.
             </p>
           </div>
           <span className="count-pill">
@@ -175,7 +177,8 @@ export function InfrastructurePanel({
         </div>
         {newToken && (
           <div className="notice success token-created" role="status">
-            Copy this token now. It is shown only once.
+            Copy this access key now and save it in your coding agent's secret
+            manager. It is shown only once.
             <code>{newToken}</code>
           </div>
         )}
@@ -225,15 +228,25 @@ export function InfrastructurePanel({
                 <small>Deploy a branch to an existing Pages project.</small>
               </span>
             </label>
+            <label className="scope-option">
+              <input type="checkbox" name="scopes" value="hosting:purchase" />
+              <span>
+                <strong>Pages project purchase</strong>
+                <small>
+                  Create a Cloudflare Pages free-tier project after exact-price
+                  approval and M-Pesa payment. The $2 Lado service fee applies.
+                </small>
+              </span>
+            </label>
           </fieldset>
           <button className="button primary" type="submit" disabled={busy}>
-            Create agent token
+              Create access key
           </button>
         </form>
         <div className="token-list">
           {tokens.length === 0 ? (
             <p className="empty-token-list muted">
-              No agent tokens created yet.
+              No access keys yet. Create one to connect a coding agent to Lado.
             </p>
           ) : (
             tokens.map((token) => (

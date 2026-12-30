@@ -24,6 +24,16 @@ interface CloudflareDomain {
   };
 }
 
+export interface PagesProjectInput {
+  projectName: string;
+  repositoryOwner: string;
+  repositoryName: string;
+  productionBranch: string;
+  buildCommand?: string;
+  buildDirectory?: string;
+  customDomain?: string;
+}
+
 @Injectable()
 export class CloudflareService {
   constructor(private readonly connections: ProviderConnectionsService) {}
@@ -112,6 +122,71 @@ export class CloudflareService {
       '/pages/projects?per_page=10',
     );
     return response;
+  }
+
+  async assertPagesAccess(
+    userId: string,
+    organizationId: string,
+    projectName: string,
+  ): Promise<void> {
+    const result = await this.listPagesProjects(userId, organizationId);
+    if (
+      Array.isArray(result) &&
+      result.some(
+        (project) =>
+          typeof project === 'object' &&
+          project !== null &&
+          'name' in project &&
+          project.name === projectName,
+      )
+    ) {
+      throw new ConflictException(
+        'A Cloudflare Pages project with this name already exists',
+      );
+    }
+  }
+
+  async createPagesProject(
+    userId: string,
+    organizationId: string,
+    input: PagesProjectInput,
+  ) {
+    const project = await this.request(
+      userId,
+      organizationId,
+      '/pages/projects',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          name: input.projectName,
+          production_branch: input.productionBranch,
+          source: {
+            type: 'github',
+            config: {
+              owner: input.repositoryOwner,
+              repo_name: input.repositoryName,
+              production_branch: input.productionBranch,
+            },
+          },
+          build_config: {
+            build_command: input.buildCommand ?? 'npm run build',
+            destination_dir: input.buildDirectory ?? 'out',
+          },
+        }),
+      },
+    );
+    if (input.customDomain) {
+      await this.request(
+        userId,
+        organizationId,
+        `/pages/projects/${encodeURIComponent(input.projectName)}/domains`,
+        {
+          method: 'POST',
+          body: JSON.stringify({ name: input.customDomain }),
+        },
+      );
+    }
+    return { project, customDomain: input.customDomain ?? null };
   }
 
   async deployPagesBranch(
